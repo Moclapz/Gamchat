@@ -27,7 +27,7 @@ android {
     // GamChat build: its core module is not present, so it cannot compile.
     sourceSets {
         getByName("main") {
-            java.exclude("com/wangzan101/mika/**")
+            java.setSrcDirs(listOf("src/main/java/com/gamchat"))
         }
     }
 
