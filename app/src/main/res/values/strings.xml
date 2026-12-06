@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">GamChat</string>
-    <string name="a11y_service_description">GamChat accessibility service — lets the agent see the screen and perform actions for you.</string>
 </resources>

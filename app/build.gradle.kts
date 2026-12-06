@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
@@ -17,18 +16,43 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        create("debugConfig") {
+            storeFile = file("${rootDir}/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debugConfig")
+        }
+    }
+
+    sourceSets {
+        getByName("main") {
+            java.directories.clear()
+            kotlin.directories.clear()
+            kotlin.directories.add("src/main/java/com/gamchat")
+            aidl.directories.clear()
+            jniLibs.directories.clear()
+        }
+        getByName("test") {
+            java.directories.clear()
+            kotlin.directories.clear()
+            kotlin.directories.add("src/test/java/com/gamchat")
+        }
+        getByName("androidTest") {
+            java.directories.clear()
+            kotlin.directories.clear()
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-
-    // The repo also holds the Mika codebase this app was studied from
-    // (com.wangzan101.mika). It is kept in the repo but excluded from the
-    // GamChat build: its core module is not present, so it cannot compile.
-    sourceSets {
-        getByName("main") {
-            java.setSrcDirs(listOf("src/main/java/com/gamchat"))
-        }
     }
 
     compileOptions {
@@ -36,15 +60,17 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     packaging {
         resources.excludes += setOf(
             "/META-INF/{AL2.0,LGPL2.1}",
             "/META-INF/DEPENDENCIES",
         )
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 

@@ -126,7 +126,7 @@ class ToolRegistry(
                     },
                     required = listOf("hour"),
                 ),
-                summary = { args -> "Set an alarm for ${args["hour"]?.toString()?.trim('"')}:${args["minute"]?.toString()?.trim('"')?.ifEmpty { "00" } ?: "00"}" },
+                summary = { args -> "Set an alarm for ${args["hour"]?.toString()?.trim('"').orEmpty()}:${args["minute"]?.toString()?.trim('"').orEmpty().ifEmpty { "00" }}" },
             ),
         ) { args -> device.setAlarm(args) }
 
