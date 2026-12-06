@@ -1,187 +1,216 @@
-<div align="center">
+# GamChat
 
-<img src="docs/media/logo.png" alt="Mika" width="88" />
+**The Gambia's first AI agent — voice-first, offline-capable, built for Senegambia.**
 
-# Mika
+GamChat is a native Android chat and voice agent. It combines the thing chat apps get
+wrong about African languages (cloud-only voice, English-only speech) with the thing
+voice apps get wrong (no reasoning, no tools). The result:
 
-**An AI assistant on your phone: say what you need, and it works your apps and the web until it's done.**
+- a **cloud agent** that can reason, call tools and ask for approval, and
+- **on-device voice** for Wolof, Mandinka, Pulaar, Jola-Fonyi, Soninke, French
+  and English, installed as downloadable language packs.
 
-It works on a hidden background screen, so you can keep using your phone.
+This repository is the full Android source. It ships **no models and no APK** — build
+it yourself or let CI build it.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" /></a>
+---
 
-<a href="https://github.com/wangzan101/Mika/stargazers"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
-<a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=downloads&color=2ea043" alt="downloads" /></a>
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=version" alt="version" /></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
+## What works today (v0.1.0)
 
-English · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md)
-
-<br/>
-
-<img src="docs/media/wechat-send-side.gif" alt="From one sentence, Mika opens WeChat on its background screen, finds the contact and sends the message" width="640" />
-
-<sub>"Send a message to File Transfer": Mika's chat on the left, each step on its background screen on the right (4× speed; chat list blurred)</sub>
-
-</div>
-
-## Get things done with one sentence
-
-<table>
-<tr>
-<td align="center" width="33%"><img src="docs/media/wechat-group.gif" width="230" alt="Reads through a WeChat group and summarizes today's chat" /><br/><b>"What did the group talk about today?"</b><br/><sub>Scrolls through the chat in the background, then sums it up</sub></td>
-<td align="center" width="33%"><img src="docs/media/amazon-cart.gif" width="230" alt="Picks a charger on a shopping site and adds it to the cart" /><br/><b>"A charger under $30, rated 4.5 stars or more"</b><br/><sub>Adds the pick to the cart and stops before checkout</sub></td>
-<td align="center" width="33%"><img src="docs/media/xhs-summary.gif" width="230" alt="Summarizes a creator's recent posts" /><br/><b>"What has this creator posted lately?"</b><br/><sub>Opens the app, reads post by post, then sums it up</sub></td>
-</tr>
-</table>
-
-<details>
-<summary>More demos</summary>
-
-<table>
-<tr>
-<td align="center" width="33%"><img src="docs/media/boss-greet.gif" width="230" alt="Greets recruiters for 3 jobs on a job site" /><br/>Greets recruiters for 3 jobs on a job site</td>
-<td align="center" width="33%"><img src="docs/media/google-flights.gif" width="230" alt="Finds the cheapest nonstop flight" /><br/>Finds the cheapest nonstop from San Francisco to New York</td>
-<td align="center" width="33%"><img src="docs/media/hacker-news.gif" width="230" alt="Reads out the top 5 stories and their points" /><br/>Reads out the top 5 stories on a news site</td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/job-greet.jpg" width="230" alt="Finds jobs and greets recruiters" /><br/>Finds jobs and greets recruiters</td>
-<td align="center"><img src="docs/media/music-vip.jpg" width="230" alt="Watches ads to unlock music perks" /><br/>Watches ads to unlock music perks</td>
-<td align="center"><img src="docs/media/food-order.jpg" width="230" alt="Orders takeout with stacked discounts and asks you before paying" /><br/>Orders takeout with stacked discounts, asks before paying</td>
-</tr>
-</table>
-
-</details>
-
-<sub>Several demos use apps popular in China: WeChat is the main messaging app there, and Xiaohongshu (RED) is a lifestyle and social platform. Mika isn't tied to them; it works with any app or website on your phone.</sub>
-
-## Why Mika
-
-| | |
+| Area | Status |
 |---|---|
-| 📱 **Leaves your screen alone** | Opens apps, taps, types and scrolls on a separate background screen while you use your phone as usual; tap the small live view whenever you want to watch |
-| 🧩 **Works with any app** | Looks at the screen and finds buttons the way a person does: no app APIs, no per-app integration |
-| 🌐 **Call it from any web page** | In the built-in browser, say what you want on the page you're reading and it works right there; touch the page and it stops |
-| 🧠 **Gets better with use** | Remembers the preferences you tell it, and turns tasks it finishes into skills so next time is faster and steadier |
-| 🔒 **Your data stays on your phone** | There is no Mika server; use your own model API key, or sign in with a ChatGPT, xAI or OpenRouter account |
-| 🆓 **Open source and free** | Apache-2.0, all code public |
+| Chat UI (Compose, streaming replies) | ✅ |
+| Any OpenAI-compatible LLM API (OpenAI, OpenRouter, Groq, Together, Ollama, vLLM) | ✅ |
+| Streaming over SSE, tool-call loop | ✅ |
+| Device tools: time, battery, contacts, calendar, SMS, phone call, location, alarm, app open, share | ✅ |
+| Approval cards for writes (SMS, call, calendar) | ✅ |
+| API key encrypted with Android Keystore | ✅ |
+| Voice input via the device speech recognizer | ✅ |
+| Voice output via platform TTS | ✅ |
+| On-device VITS/ONNX TTS pack runner | ✅ (pack format below) |
+| Model-pack manager: catalog, install, SHA-256, progress, delete, manifest URL | ✅ |
+| On-device Wolof ASR pack engine | ⛔ next milestone |
+| Offline LLM replies | ⛔ next milestone |
+| Connectors (email, web), cloud computer, payments | ⛔ roadmap |
 
-## Get started in three steps
+Voice input uses Android's recognizer, which is cloud-backed on most phones. The offline
+path (Whisper int8 / sherpa-onnx) is the next milestone; the capture pipeline and UI are
+already in place (`audio/AudioRecorder.kt`, `asr/PlatformAsrEngine.kt`).
 
-1. **Install**: download the APK from [Releases](https://github.com/wangzan101/Mika/releases/latest).
-2. **Connect a model**: in Settings › Model, pick a provider and enter an API key, or just sign in with an account ([models and sign-in](docs/models.en.md)).
-3. **To operate phone apps**: follow the "Set up phone control" wizard in Settings and pair wireless debugging on the phone once ([setup guide](docs/setup-guide.en.md)). Skip this if you only want chat, web and files.
+---
 
-Then try saying: "Set alarms for 9:40 and 10:00 tomorrow morning" or "Check the weather at 8 every morning and tell me only if it will rain".
+## Why it is built this way
 
-> 💡 Have a computer handy? Send this to the AI agent on it and it will set everything up for you:<br/>
-> `Follow https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md to install Mika on the Android phone connected over USB.`
+Two reference products, studied from their shipped APKs:
 
-## What it can do
+- **Hark** (`com.hark.android`) — a cloud agent: SSE chat, MCP device tools, approval
+  cards, connectors, a cloud computer. Voice is server-side.
+- **ToBe SAID Pro** (`ai.lookbe.ttspro`) — a fully on-device TTS engine delivered as a
+  Play Asset Delivery language pack. No agent, no ASR.
 
-| | |
+GamChat keeps Hark's **agent contract** (streaming chat, tools, approvals) and ToBe
+SAID's **model-pack pattern** (small APK, downloadable per-language voice models), but
+implements both natively in Kotlin/Compose.
+
+More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+---
+
+## Build
+
+Requirements: JDK 17, Android SDK 35, Android 8.0+ device (minSdk 26).
+
+```bash
+./gradlew assembleDebug
+# app/build/outputs/apk/debug/app-debug.apk
+```
+
+Or open the project in Android Studio and press Run. The `gradle/wrapper` is included.
+
+CI (GitHub Actions) builds a debug APK on every push:
+`.github/workflows/android.yml`.
+
+---
+
+## Configure the agent
+
+1. Open **Settings**.
+2. Set **Base URL**, **API key** and **Model**.
+3. Tap **Test connection**, then **Save**.
+4. (Optional) Tap **Grant tool permissions** to enable contacts, calendar, SMS, calls
+   and location.
+
+Examples:
+
+| Provider | Base URL | Model |
+|---|---|---|
+| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
+| OpenRouter | `https://openrouter.ai/api/v1` | `anthropic/claude-3.5-sonnet` |
+| Groq | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
+| Ollama (desktop) | `http://10.0.2.2:11434/v1` | `llama3.2` |
+| vLLM / gateway | `https://your-host/v1` | your model |
+
+The API key is stored with AES/GCM under a key in the Android Keystore. It is never
+logged and never backed up (`android:allowBackup="false"`).
+
+Cleartext HTTP is allowed only for `localhost`, `127.0.0.1` and `10.0.2.2` (emulator
+host). For a LAN address, edit `res/xml/network_security_config.xml` — but prefer HTTPS.
+
+---
+
+## Languages
+
+The language catalog lives in `data/Languages.kt`:
+
+| Code | Language | BCP-47 sent to the recognizer |
+|---|---|---|
+| `en` | English | `en-GB` |
+| `fr` | French | `fr-FR` |
+| `wo` | Wolof | `wo` |
+| `mnk` | Mandinka | `mnk` |
+| `ff` | Pulaar | `ff` |
+| `dyo` | Jola-Fonyi | `dyo` |
+| `snk` | Soninke | `snk` |
+
+The model packs are what make a language truly offline. Android's built-in TTS and
+recognizer usually have English and French; Wolof and the other Gambian languages need
+your own packs.
+
+---
+
+## Model packs
+
+Packs are JSON manifests plus files, downloaded on demand. See
+[docs/MODEL_PACKS.md](docs/MODEL_PACKS.md).
+
+- Catalog: `app/src/main/assets/model_catalog.json`
+- Install from a URL at runtime: **Models → Install from URL**
+- Files are SHA-256 verified; partial downloads use a `.part` file
+- TTS packs use the on-device ONNX VITS runner (`tts/VitsOnnxTtsEngine.kt`)
+
+**Licensing gate:** the app refuses nothing at runtime, but the catalog marks
+`commercialUse`. Meta's MMS-TTS Wolof checkpoint is **CC-BY-NC**; do not ship it in a
+store build. Use an owned or licensed recording set, or a commercially licensed voice.
+The same applies to research ASR checkpoints and their training data.
+
+---
+
+## Device tools and approvals
+
+The model receives OpenAI-style function schemas (`tools/ToolRegistry.kt`).
+
+| Tool | Approval |
 |---|---|
-| **Operate apps** | Reads long lists and chat histories, taps and types, shares text into apps; hands logins, verification codes and payments to you |
-| **Browse the web** | A built-in desktop-class browser that keeps you signed in, reads pages, downloads and uploads; paces itself and hands block pages to you |
-| **Your current screen** | Double-tap the floating capsule to send the screen you're looking at: "how should I reply?", "note this down" |
-| **Schedules and conditions** | "Remind me at 9 tomorrow", "do this every Friday"; runs on time in the original conversation |
-| **Jump in or stop anytime** | Keep talking while a task runs to add or correct things (long-press to withdraw or edit one Mika hasn't picked up yet); after a stop it reports where it got to, and "continue" picks up from there |
-| **Hold to talk** | Hold the chat input to speak and edit the words before sending; long-press the floating capsule to speak and release to send. Uses the phone’s built-in speech recognition, or a provider’s speech model if it has none |
-| **Files and computing** | A Linux sandbox per conversation runs Python, Node and shell on the files you send (arm64) |
-| **From your computer** | AI tools on your computer can hand Mika tasks through CLI + Skill or MCP ([use Mika from a computer](docs/computer.en.md)) |
+| `time_now`, `device_battery`, `location_get` | no |
+| `contacts_search`, `calendar_list_events` | no |
+| `app_open`, `share_text`, `alarm_set` | no |
+| `sms_send`, `phone_call`, `calendar_create_event` | **yes** |
 
-By default Mika runs in **Ask mode**: it checks with you only before spending money (placing orders, paying) and just does everything else. You can switch to **Autonomous mode** instead. See [Ask and Autonomous](docs/modes.en.md).
+When a write tool runs, `ApprovalManager` pauses the coroutine and shows a modal card
+with the tool, a human summary and its arguments. Deny returns a structured
+`denied_by_user` result to the model, so it can explain instead of pretending.
 
-For how each of these works and the finer details, see [features in detail](docs/features.en.md).
+Approval is enforced on the device, independently of the model's own judgement.
 
-<details>
-<summary>Apps and websites with built-in usage knowledge (anything not listed still works)</summary>
+**SMS and calls degrade gracefully.** If `SEND_SMS` / `CALL_PHONE` is not granted, the
+SMS tool opens the messaging app with the text pre-filled and the call tool opens the
+dialer; the user still taps send/call. That is also the path to use if Google Play
+rejects the restricted permissions.
 
-The names are shown as they appear in the knowledge files.
+### Play distribution notes
 
-<!-- generated:knowledge:start -->
-<!-- Generated by ./gradlew updateReadme; do not edit by hand -->
-| Category | Built in |
-|---|---|
-| **Apps** | Android 设置, 百家号, 哔哩哔哩, BOSS直聘, Chrome, 得到, 抖音, 飞书, Gmail, 即刻, 快手, 领英, QQ邮箱, Telegram, 今日头条, Uber, Uber Eats, 微信, 微博, WhatsApp, 闲鱼, 小红书, 知乎 |
-| **Websites** | Amazon, 哔哩哔哩, Google Calendar, 豆瓣, 抖音, Instagram, Gmail, Google Maps, Telegram, 百度贴吧, 微博, 搜狗微信, WhatsApp, 小红书, 小宇宙, YouTube, 知乎, BOSS直聘 |
-| **How-to skills** | 改 Mika 自己的设置, 把内容整理成文字, 处理 PDF 文档, 查清一件事, 消息与邮件, 写技能 |
-<!-- generated:knowledge:end -->
+- `SEND_SMS` and `CALL_PHONE` are restricted on Google Play. The fallback above works
+  without them; remove those permissions for a Play build if policy review requires it.
+- `READ_CONTACTS`, calendar and location need a prominent disclosure and privacy policy
+  before the runtime prompt.
+- The app's core function is an assistant, not a default SMS handler, so Play is likely
+  to reject direct SMS sending. Sideloading and enterprise distribution do not have that
+  restriction.
 
-</details>
 
-<details>
-<summary>Supported model providers</summary>
+---
 
-<!-- generated:providers:start -->
-<!-- Generated by ./gradlew updateReadme; do not edit by hand -->
-Presets for DeepSeek, 通义千问, Kimi, 智谱, 硅基流动, 火山方舟, MiniMax, 阶跃星辰, 腾讯混元, 百度千帆, OpenRouter, OpenCode Go, Anthropic, Gemini, OpenAI, xAI, Mistral, Groq, Ollama, LM Studio and more; for any other provider pick Custom (自定义), which takes any OpenAI-compatible, Anthropic, Gemini or OpenAI Responses endpoint.
-<!-- generated:providers:end -->
+## Project layout
 
-You can also skip the key and sign in with a ChatGPT (Plus / Pro), xAI / Grok or OpenRouter account. Steps for adding a model, and what to know about each sign-in, are in [models and sign-in](docs/models.en.md).
+```
+app/src/main/java/com/gamchat/app/
+  MainActivity.kt, GamChatApplication.kt   Compose host, DI container
+  agent/        OpenAI-compatible streaming client, prompt, tool loop
+  asr/          platform speech recognizer (pack engine next)
+  audio/        16 kHz capture, PCM playback
+  data/         languages, conversations, encrypted settings
+  models/       pack manifests, catalog, downloader/verifier
+  tools/        device tools, registry, approvals
+  tts/          platform TTS router, ONNX VITS runner
+  ui/           root navigation, chat, voice, models, settings
+```
 
-</details>
+---
 
-## Which phones
+## Privacy
 
-| | Requirement |
-|---|---|
-| Chat, web, files | Android 11 or later |
-| Operating phone apps | Android 12 or later; **Android 14+ recommended** (the background screen has its own focus, so it doesn't get in the way of your typing on the main screen) |
-| Linux sandbox | arm64 devices |
+- Conversations are stored in the app's private files directory.
+- The API key is Keystore-encrypted.
+- Tool results are sent to the LLM provider you configure — that is inherent to a cloud
+  agent. A future local-model mode will keep them on device.
+- No analytics, no ads, no third-party trackers in this build.
 
-Not sure your phone is up to it? Run Settings › Recovery & repair › **Compatibility self-check**: 12 checks in about a minute, and you can [send us the results](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) in one tap.
+---
 
-## Privacy & safety
+## Roadmap
 
-- **There is no Mika server**: what you say and what's on your screen go only to the model provider you set up.
-- API keys and memories are stored encrypted on the phone; conversations and run records stay on the device; update checks only contact GitHub.
-- Operating third-party apps and websites automatically may break their terms of service, so use your own judgment. For anything important, use Ask mode and check the results. See the [disclaimer](docs/disclaimer.en.md).
+1. **M0** — Wolof VITS + Whisper int8 spike: RTF < 0.3, WER measured on real clips.
+2. **M1** — On-device ASR engine + pack schema (sherpa-onnx).
+3. **M2** — Offline queue: compose turns offline, flush on reconnect.
+4. **M3** — Streaming TTS sentence-by-sentence, barge-in.
+5. **M4** — MCP server exposing the same tools to any agent; connectors (email, web).
+6. **M5** — Cloud computer (CUA) and payments — only after voice quality is proven.
 
-<details>
-<summary><b>FAQ</b></summary>
-
-**Wireless debugging turned itself off?** Android turns it off when you change Wi-Fi or restart. With your permission, Mika turns it back on by itself; if it still can't connect, go back to "Set up phone control" and pair again.
-
-**Can't find wireless debugging on my phone?** Some phone systems leave it out. You can start the phone helper from a computer over USB instead; see the [setup guide](docs/setup-guide.en.md).
-
-**Some screens can't be read or captured?** Pages like payments and password entry block screenshots, so Mika asks you to take over there.
-
-**Can I use a model running on my own computer?** Yes: pick "Custom" as the provider and enter its address on your local network.
-
-**Is the app in English?** Yes. The app UI comes in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, Portuguese, Russian and Indonesian, follows your system language, and can be switched in Settings › Language. The built-in app and website knowledge is written in Chinese, but that doesn't limit you: the model reads it fine, and you can talk to Mika in English.
-
-**Where do updates come from?** Only from this repository's [Releases](https://github.com/wangzan101/Mika/releases); you can also upgrade in the app from About › Check for updates.
-
-More answers are in the [FAQ](docs/faq.en.md).
-
-</details>
-
-## Community & contributing
-
-- **Docs**: all docs and a suggested reading order are in the [docs index](docs/README.en.md)
-- **Community**: join the [X group chat](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL); to reach the author on WeChat, scan the QR code in the app under About › Contact the author (mention Mika in your request)
-- **Follow the author**: X [@wangzan101](https://x.com/wangzan101)
-- **Report a problem**: [open an issue](https://github.com/wangzan101/Mika/issues/new/choose); About › Send feedback in the app can attach diagnostics
-- **Contribute**: add usage knowledge for an app or website (plain text, no code needed), or contribute code; see the [contributing guide](.github/CONTRIBUTING.md)
-
-## Star History
-
-<a href="https://star-history.com/#wangzan101/Mika&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261101-1623" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261101-1623" width="600" />
-  </picture>
-</a>
-
-## Contributors
-
-Thanks to everyone who has helped build Mika:
-
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Contributors" />
-</a>
+---
 
 ## License
 
-[Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Third-party components](licenses/THIRD_PARTY_NOTICES.md)
+Proprietary. All rights reserved. No license is granted for redistribution, store
+publication, or commercial use of the GamChat name or code without written permission.
+Third-party dependencies keep their own licenses (AndroidX: Apache-2.0, OkHttp:
+Apache-2.0, ONNX Runtime: MIT, kotlinx: Apache-2.0).
