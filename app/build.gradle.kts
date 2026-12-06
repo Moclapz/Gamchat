@@ -22,6 +22,15 @@ android {
         buildConfig = true
     }
 
+    // The repo also holds the Mika codebase this app was studied from
+    // (com.wangzan101.mika). It is kept in the repo but excluded from the
+    // GamChat build: its core module is not present, so it cannot compile.
+    sourceSets {
+        getByName("main") {
+            java.exclude("com/wangzan101/mika/**")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
